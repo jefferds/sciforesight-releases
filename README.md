@@ -1,8 +1,8 @@
 # SciForesight Releases
 
-Repositório público oficial de distribuição dos instaladores desktop (`.msi`) e arquivos de verificação de integridade (`SHA-256`) do **SciForesight** — plataforma de inteligência científica e tecnológica, bibliometria avançada, mapeamento da ciência (*science mapping*), redes bimodais, taxonomias assistidas por IA, busca semântica e redação científica em Quarto (`.qmd`).
+Repositório público oficial de distribuição dos instaladores desktop (`.msi`) e arquivos de verificação de integridade (`SHA-256`) do **SciForesight** — plataforma de inteligência científica e tecnológica, bibliometria avançada, mapeamento da ciência (*science mapping*), redes bimodais, prospecção científica híbrida, taxonomias assistidas por IA, busca semântica e redação científica em Quarto (`.qmd`).
 
-> **English summary:** Official public distribution repository for **SciForesight** Windows desktop installers (`.msi`) and SHA-256 checksums. SciForesight is a local-first, AI-assisted platform for **bibliometrics, scientometrics, technology foresight, Scopus & Web of Science ingestion, deduplication, author/entity disambiguation, citation/co-citation/bibliographic coupling networks, bimodal (two-mode) graphs, BYOK LLM taxonomies, local semantic search, and Quarto (`.qmd`) manuscript governance**, powered by **DuckDB** and **Julia**.
+> **English summary:** Official public distribution repository for **SciForesight** Windows desktop installers (`.msi`) and SHA-256 checksums. SciForesight is a local-first, AI-assisted platform for **bibliometrics, scientometrics, hybrid scientific foresight, Scopus & Web of Science ingestion, deduplication, author/entity disambiguation, citation/co-citation/bibliographic coupling networks, bimodal (two-mode) graphs, BYOK LLM taxonomies, local semantic search, and Quarto (`.qmd`) manuscript governance**, powered by **DuckDB** and **Julia**.
 
 - **Portal e documentação:** [sciforesight.com](https://sciforesight.com)
 - **Guia de uso (PT/EN):** [sciforesight.com/guide](https://sciforesight.com/guide)
@@ -14,16 +14,16 @@ Repositório público oficial de distribuição dos instaladores desktop (`.msi`
 
 | Campo | Valor |
 | :--- | :--- |
-| **Versão** | [`v0.1.8`](https://github.com/jefferds/sciforesight-releases/releases/tag/v0.1.8) *(25/11/2026)* |
-| **Instalador (Windows x64)** | [`SciForesight-Setup-0.1.8.msi`](https://github.com/jefferds/sciforesight-releases/releases/download/v0.1.8/SciForesight-Setup-0.1.8.msi) *(288,9 MB)* |
-| **Arquivo de checksum** | [`SciForesight-Setup-0.1.8.msi.sha256`](https://github.com/jefferds/sciforesight-releases/releases/download/v0.1.8/SciForesight-Setup-0.1.8.msi.sha256) |
-| **SHA-256** | `ada6978623f8903276b3ce5bf3fa39d2498343ef46f1efc67d7483a2f4072bb7` |
+| **Versão** | [`v0.1.9`](https://github.com/jefferds/sciforesight-releases/releases/tag/v0.1.9) *(01/12/2026)* |
+| **Instalador (Windows x64)** | [`SciForesight-Setup-0.1.9.msi`](https://github.com/jefferds/sciforesight-releases/releases/download/v0.1.9/SciForesight-Setup-0.1.9.msi) *(289,2 MB)* |
+| **Arquivo de checksum** | [`SciForesight-Setup-0.1.9.msi.sha256`](https://github.com/jefferds/sciforesight-releases/releases/download/v0.1.9/SciForesight-Setup-0.1.9.msi.sha256) |
+| **SHA-256** | `1d597ac3b25285c21addeb0d5756e26387708a4ee4f01515fa9478236431d93b` |
 
-### Destaques da `v0.1.8`
-- **Módulo Escrever (Ciclo Write):** 7 fases editoriais sequenciais (incluindo *Fase 7 · Carga cognitiva*), convergência aprimorada, validação estrita de citações contra `.bib` e destaques do snapshot, pausa/cancelamento limpo e exibição do modelo de IA congelado por execução.
-- **Análise de Redes e Bimodal:** refinamento determinístico de clusters com preservação do mapa mental (6 modos + compactação periférica adaptativa + heatmap de deslocamento P95) e persistência de layouts no DuckDB (`project_graph_settings`).
-- **Desempenho e Síntese:** cache persistente de visões analíticas (`project_view_cache`), boot mais rápido no Julia com carregamento sob demanda e controle automático de memória/threads no DuckDB.
-- **Serviços de IA (BYOK):** categorização incremental por padrão, preservação de nomes livres de dimensões e catálogo de modelos atualizado (Google Gemini, Anthropic Claude, OpenAI, DeepSeek e Voyage AI).
+### Destaques da `v0.1.9`
+- **Prospecção Científica Híbrida (`scientific-foresight`):** novo módulo prospectivo em 7 abas (*Visão geral, Histórico, Mudanças recentes, Momentum, Previsão/TEP, Interações e Validação*) combinando Kleinberg, PELT, BOCPD, CUSUM, MACD, BSTS/TEP, Markov Switching, processos de Hawkes, sinais de alerta precoce (EWS) e validação temporal *walk-forward*, com gráficos interativos, controles de aparência, comparação entre classes e exportação completa.
+- **Categorização IA — Cobertura e Estabilidade:** refatorações P0–P2 para cobertura taxonômica próxima de 100% (rastreamento incremental por `(publicação, dimensão)`, fatiamento paralelo de dimensões, propagação semântica/lexical para publicações não classificadas e resgate de ruído HDBSCAN) e parser RFC-4180 puro em Julia no lugar de `CSV.read`, eliminando falhas de memória em extrações longas.
+- **Desempenho de Persistência no DuckDB:** gravação em lote vetorizada (`_bulk_insert_classification_rows!` via `DuckDB.register_data_frame`) nas classificações Laya e Embeddings e inserção em lotes em `persist_evidences!`, reduzindo etapas de horas para segundos em corpora com dezenas de milhares de evidências.
+- **Painel de Prospecção e Navegação:** novos cartões de KPI (*Artigos da busca* e *Referências citadas*) em grade de 12 indicadores e unificação das técnicas analíticas na barra lateral.
 
 ---
 
@@ -32,6 +32,7 @@ Repositório público oficial de distribuição dos instaladores desktop (`.msi`
 - **Ingestão e Saneamento:** importação de exportações do **Scopus** e **Web of Science (WoS)**, deduplicação por DOI/título e desambiguação de autores e afiliações em banco **DuckDB** local.
 - **Análise Bibliométrica & Mapeamento da Ciência:** métricas GCS, LCS, L-CNCI e CAGR; redes de coautoria, cocitação, acoplamento bibliográfico, coocorrência de termos, mapeamento historiográfico e rede de similaridade semântica entre artigos.
 - **Análise Bimodal (Two-Mode):** matrizes e grafos bipartidos (*Autor × Palavra-chave*, *Instituição × Dimensão IA*) com escores HITS (hubs e autoridades), partição espectral e legendas editáveis.
+- **Prospecção Científica Híbrida:** detecção de surtos e mudanças de regime (Kleinberg, PELT, BOCPD, CUSUM), momentum (MACD), previsão estrutural bayesiana (BSTS/TEP e Markov Switching), redes de excitação mútua (Hawkes), sinais de alerta precoce (EWS) e validação temporal *walk-forward*.
 - **Serviços de IA (BYOK) e Busca Semântica:** extração de evidências, taxonomias hierárquicas (semântica, lexical ou LLM estruturado), classificação multirrótulo *human-in-the-loop*, busca semântica offline (Transformer local) e análise contextual de polissemia/deriva conceitual.
 - **Módulo Escrever (Ciclo Write):** redação e revisão de manuscritos **Quarto (`.qmd`)** em 7 fases editoriais com motor local **Laya** + LLM BYOK, diffs atômicos e aprovação editorial humana obrigatória.
 - **Exportação Aberta:** figuras em alta resolução (`SVG`, `PDF`, `PNG` 300 DPI), tabelas em `CSV` e `Markdown` e corpus em `BibTeX` (`.bib`).
@@ -66,17 +67,17 @@ juliaup default 1.12
 Antes de executar o `.msi`, confira o hash SHA-256 no PowerShell:
 
 ```powershell
-Get-FileHash .\SciForesight-Setup-0.1.8.msi -Algorithm SHA256
+Get-FileHash .\SciForesight-Setup-0.1.9.msi -Algorithm SHA256
 ```
 
-O valor retornado deve coincidir exatamente com `ada6978623f8903276b3ce5bf3fa39d2498343ef46f1efc67d7483a2f4072bb7`.
+O valor retornado deve coincidir exatamente com `1d597ac3b25285c21addeb0d5756e26387708a4ee4f01515fa9478236431d93b`.
 
 ### 3. Aviso do Microsoft Defender SmartScreen
 
 O instalador ainda não possui assinatura digital de editor. Por isso, o Windows pode exibir *"O Windows protegeu o computador"* na primeira execução. Após confirmar o SHA-256 acima, você pode clicar em **Mais informações → Executar assim mesmo**, ou remover a marca de download antes de abrir:
 
 ```powershell
-Unblock-File .\SciForesight-Setup-0.1.8.msi
+Unblock-File .\SciForesight-Setup-0.1.9.msi
 ```
 
 ---
@@ -94,7 +95,7 @@ Estes componentes não são obrigatórios para o uso padrão, mas habilitam recu
 
 ## Avaliação e licenciamento
 
-- Sem licença instalada, o SciForesight inicia em **avaliação local de 30 dias** com todos os módulos ativos (`bibliometrics`, `bimodal`, `ai-service` e `write`).
+- Sem licença instalada, o SciForesight inicia em **avaliação local de 30 dias** com todos os módulos ativos (`bibliometrics`, `bimodal`, `ai-service`, `scientific-foresight` e `write`).
 - Para licenças assinadas (`.scifore-license` com assinatura criptográfica Ed25519 validada offline), solicite pelo portal em [sciforesight.com/dashboard](https://sciforesight.com/dashboard).
 
 ---
@@ -103,6 +104,7 @@ Estes componentes não são obrigatórios para o uso padrão, mas habilitam recu
 
 | Versão | Data | Release |
 | :--- | :--- | :--- |
+| `v0.1.9` | 2026-12-01 | [Notas e downloads](https://github.com/jefferds/sciforesight-releases/releases/tag/v0.1.9) |
 | `v0.1.8` | 2026-11-25 | [Notas e downloads](https://github.com/jefferds/sciforesight-releases/releases/tag/v0.1.8) |
 | `v0.1.7` | 2026-11-13 | [Notas e downloads](https://github.com/jefferds/sciforesight-releases/releases/tag/v0.1.7) |
 | `v0.1.6` | 2026-10-06 | [Notas e downloads](https://github.com/jefferds/sciforesight-releases/releases/tag/v0.1.6) |
